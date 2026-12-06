@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cxr-cad"
+version = "1.0.0"
+description = "Research pipeline for multi-label chest X-ray classification"
+readme = "README.md"
+requires-python = ">=3.10"
+# Platform-specific training and serving dependencies live in the requirements files.
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["cxr_cad*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "serving"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "serving"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "N", "A"]

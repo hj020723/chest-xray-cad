@@ -1,0 +1,11 @@
+# Send only API source, runtime dependencies and the reviewed inference artifacts.
+**
+!serving/requirements.txt
+!serving/requirements-model.txt
+!serving/app/*.py
+!src/cxr_cad/**/*.py
+!reports/operating_points/thresholds_oof.csv
+!reports/calibration/densenet121/platt_parameters.csv
+!reports/calibration/efficientnet_b0/platt_parameters.csv
+!checkpoints/final/densenet121/gamma_0/final_off/final_model.pth
+!checkpoints/final/efficientnet_b0/gamma_0/final_off/final_model.pth

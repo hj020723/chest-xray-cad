@@ -1,0 +1,22 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: serving/Dockerfile
+    ports: ["8000:8000"]
+    environment:
+      - MODEL_BACKEND=${MODEL_BACKEND:-frozen}
+      - MODEL_VERSION=${MODEL_VERSION:-v1.0.0}
+      - THRESHOLD_CRITERION=${THRESHOLD_CRITERION:-YoudenJ}
+      - USE_TTA=${USE_TTA:-false}
+      - DEVICE=${DEVICE:-auto}
+      - HEATMAP_MAX_SIDE=${HEATMAP_MAX_SIDE:-512}
+      - GRADCAM_IMPL=${GRADCAM_IMPL:-fast}
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    ports: ["8501:8501"]
+    environment:
+      - API_URL=http://api:8000
+    depends_on: [api]

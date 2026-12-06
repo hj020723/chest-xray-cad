@@ -1,0 +1,53 @@
+<div class="review">
+  <div class="scan">
+    <div class="viewport">
+      <div class="layers">
+        <img class="original" src="$original" alt="Original chest X-ray">
+        $contour_layer
+        <img class="overlay" src="$overlay" alt="Grad-CAM for $highest" hidden>
+      </div>
+      <div class="zoom">
+        <button aria-label="Zoom in" data-zoom="1"></button>
+        <button aria-label="Zoom out" data-zoom="-1" disabled></button>
+      </div>
+    </div>
+    <div class="scan-caption" aria-live="polite">$caption</div>
+  </div>
+  <div class="report" tabindex="0" aria-label="Analysis results">
+    <section>
+      <h2>Chest X-ray – Summary</h2>
+      <ul>
+        <li>Highest score &nbsp; <mark>$highest &nbsp; $probability</mark></li>
+        <li><b>Detected findings ($count)</b> &nbsp; $findings</li>
+        <li>Each finding has its own detection threshold.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Image views</h2>
+      <div class="views">
+        <div class="view-row">
+          <span class="symbol"></span>
+          <div><b>Original X-ray</b><small>Uploaded image</small></div>
+          <button data-view="original" aria-pressed="$original_active">Original</button>
+        </div>
+        <div class="view-row">
+          <span class="symbol"></span>
+          <div><b>Grad-CAM</b><small>$highest · Highest score</small></div>
+          <div class="modes">
+            $contour_button
+            <button data-view="overlay" aria-pressed="false">Heatmap</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>All findings <span>$total</span></h2>
+      $rows
+    </section>
+  </div>
+</div>
+<footer class="actions">
+  <span>Inference time &nbsp; $elapsed ms</span>
+  <button class="print">Print results</button>
+  <a download="cxr-results.json" href="#" data-report="$report">Download results</a>
+</footer>

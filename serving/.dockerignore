@@ -1,0 +1,7 @@
+# The dashboard has its own build context.
+**
+!requirements-dashboard.txt
+!dashboard/*.py
+!dashboard/*.css
+!dashboard/*.html
+!dashboard/*.js
