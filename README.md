@@ -33,7 +33,7 @@ docker compose -f serving/compose.yaml up --build
 
 Once the [health endpoint](http://localhost:8000/health) returns `model_loaded` as `true`, open the [dashboard](http://localhost:8501) and upload an image. You can also submit requests through the [interactive API docs](http://localhost:8000/docs). To stop the services, press `Ctrl+C` and run `docker compose -f serving/compose.yaml down`.
 
-Switch between **Original**, **Contours**, and **Heatmap** to compare the image with the Grad-CAM views for the highest-scoring finding. **Detected findings** lists every finding that meets its own threshold, which can exclude the highest-scoring finding.
+**AI Overlay** shows Grad-CAM contours for the highest-scoring finding by default. Select **Original** to hide the contours. **Detected findings** lists every finding that meets its own threshold, which can exclude the highest-scoring finding.
 
 [Upload screen](serving/docs/dashboard_overview.png) · [Example results](serving/docs/dashboard_results.png) · [Reading the dashboard](serving/README.md#reading-the-dashboard)
 

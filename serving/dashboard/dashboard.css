@@ -228,12 +228,8 @@ meter::-webkit-meter-optimum-value { background: #8787ff; }
 meter::-moz-meter-bar { background: #8787ff; }
 .actions { margin-top: 14px; gap: 10px; padding: 9px 14px 9px 24px; }
 .actions span { margin-right: auto; }
-.modes { display: flex; margin-left: auto; gap: 6px; }
-.modes button[aria-pressed] { min-width: 0; padding-inline: 14px; }
-@media (max-width: 1080px) {
-  .view-row:has(.modes) { flex-wrap: wrap; }
-  .modes { flex-wrap: wrap; }
-}
+.view-row button { white-space: nowrap; }
+.view-row button:disabled { background: #303644; color: var(--subtle); cursor: default; }
 @media (max-width: 850px) {
   .review { grid-template-columns: minmax(0, 1fr); --height: min(82vw, 64vh); }
   .report { height: auto; overflow: visible; padding: 0; }
@@ -255,8 +251,6 @@ meter::-moz-meter-bar { background: #8787ff; }
   .view-row, .score-row { gap: 7px; font-size: 13px; }
   .view-row small { font-size: 12px; }
   .view-row button[aria-pressed] { min-width: 78px; padding: 10px; font-size: 12px; }
-  .modes { flex-basis: 100%; }
-  .modes button[aria-pressed] { flex: 1; }
   .symbol { padding: 7px; }
   .symbol::before { width: 22px; height: 22px; }
   .score-row meter { flex: 1; min-width: 12px; }

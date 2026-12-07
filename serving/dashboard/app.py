@@ -144,10 +144,12 @@ def show_result(uploaded, result):
                 if contours
                 else ""
             ),
-            contour_button=(
-                '<button data-view="contours" aria-pressed="true">Contours</button>'
+            overlay_active="true" if contours else "false",
+            overlay_disabled="" if contours else " disabled",
+            overlay_description=(
+                f"{escape(result['top1_disease'])} · Highest score"
                 if contours
-                else ""
+                else "Overlay unavailable"
             ),
             caption=(
                 'Relative activation <span class="amber">40%</span><span class="red">70%</span> '
@@ -155,7 +157,6 @@ def show_result(uploaded, result):
                 if contours
                 else "Original X-ray"
             ),
-            overlay=escape(result["gradcam_heatmap"]),
             highest=escape(result["top1_disease"]),
             probability=f"{result['top1_probability']:.1%}",
             findings=findings or "No findings met their detection thresholds.",

@@ -6,19 +6,16 @@
   const contourCaption = Array.from(caption.childNodes);
   const contours = viewport.querySelector(".contours");
   const original = viewport.querySelector(".original");
-  const heatmap = viewport.querySelector(".overlay");
   const views = review.querySelectorAll("[data-view]");
   let zoom = 1;
 
   for (const button of views) {
     button.onclick = () => {
       for (const view of views) view.setAttribute("aria-pressed", String(view === button));
-      const mode = button.dataset.view;
-      original.hidden = mode === "overlay";
-      heatmap.hidden = mode !== "overlay";
-      if (contours) contours.hidden = mode !== "contours";
-      if (mode === "contours") caption.replaceChildren(...contourCaption);
-      else caption.textContent = mode === "overlay" ? heatmap.alt : original.alt;
+      const showOverlay = button.dataset.view === "overlay";
+      if (contours) contours.hidden = !showOverlay;
+      if (showOverlay) caption.replaceChildren(...contourCaption);
+      else caption.textContent = original.alt;
     };
   }
 

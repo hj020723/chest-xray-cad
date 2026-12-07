@@ -71,8 +71,17 @@ def test_upload_and_results(dashboard, upload, detected, activation, has_contour
     assert predict.call_args.kwargs["files"]["file"] == upload
     html = "\n".join(node.value for node in app.html)
     assert predict.call_args.kwargs["params"] == {"include_cam": "true"}
-    assert ('data-view="contours"' in html) == has_contours
-    assert "Grad-CAM for Edema" in html and "49.0%" in html
+    assert html.count("data-view=") == 2
+    assert ">Original</button>" in html and ">AI Overlay</button>" in html
+    assert "Heatmap" not in html and "data:image/png;base64," + heatmap not in html
+    assert ('class="contours"' in html) == has_contours
+    assert ("Overlay unavailable" in html) == (not has_contours)
+    if has_contours:
+        assert 'data-view="overlay" aria-pressed="true">' in html
+    else:
+        assert 'data-view="overlay" aria-pressed="false" disabled>' in html
+        assert 'data-view="original" aria-pressed="true">' in html
+    assert "Edema" in html and "49.0%" in html
     assert "All findings" in html and "Mass" in html and "25.0%" in html
     assert "<em>test</em>" not in html
     assert "&lt;em&gt;test&lt;/em&gt;" in html
@@ -83,5 +92,5 @@ def test_upload_and_results(dashboard, upload, detected, activation, has_contour
     app.button[0].click().run()
     assert not app.exception
     assert app.file_uploader[0].value is None
-    assert all("Grad-CAM for Edema" not in node.value for node in app.html)
+    assert all("AI Overlay" not in node.value for node in app.html)
     predict.assert_called_once()

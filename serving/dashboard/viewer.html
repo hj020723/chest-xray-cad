@@ -4,7 +4,6 @@
       <div class="layers">
         <img class="original" src="$original" alt="Original chest X-ray">
         $contour_layer
-        <img class="overlay" src="$overlay" alt="Grad-CAM for $highest" hidden>
       </div>
       <div class="zoom">
         <button aria-label="Zoom in" data-zoom="1"></button>
@@ -32,11 +31,8 @@
         </div>
         <div class="view-row">
           <span class="symbol"></span>
-          <div><b>Grad-CAM</b><small>$highest · Highest score</small></div>
-          <div class="modes">
-            $contour_button
-            <button data-view="overlay" aria-pressed="false">Heatmap</button>
-          </div>
+          <div><b>Grad-CAM</b><small>$overlay_description</small></div>
+          <button data-view="overlay" aria-pressed="$overlay_active"$overlay_disabled>AI Overlay</button>
         </div>
       </div>
     </section>

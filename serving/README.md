@@ -84,7 +84,8 @@ Upload a de-identified frontal chest X-ray (PA or AP) in PNG or JPEG format.
 
 ![Upload screen for a single chest X-ray](docs/dashboard_overview.png)
 
-- **Image viewer** — Switch between **Original**, **Contours**, and **Heatmap** without rerunning inference. Contours trace 40% (amber) and 70% (red) of peak Grad-CAM activation for the highest-scoring finding. The dashboard interpolates and lightly smooths the grid for display. These levels indicate relative model activation. They do not represent disease probabilities, severity, or lesion boundaries. When the grid is missing or flat, the viewer opens the original image.
+- **Image viewer** — **AI Overlay** opens by default. Select **Original** to hide the contours, then **AI Overlay** to restore them without rerunning inference. If the activation grid is missing or flat, the viewer shows **Original** and disables **AI Overlay**.
+- **Dashed lines** — Amber and red trace 40% and 70% of peak Grad-CAM activation for the highest-scoring finding. The dashboard interpolates and lightly smooths the grid for display. These levels do not indicate disease probability, severity, or lesion boundaries.
 - **Detected findings** — Each finding must meet its [own threshold](../reports/operating_points/thresholds_oof.csv). The highest-scoring finding can fall below its threshold even when another finding qualifies.
 - **All findings** — Review all 14 probabilities from highest to lowest. The [frozen ensemble](../src/cxr_cad/inference/ensemble.py) converts the image to grayscale, resizes it to 224 × 224 pixels, and averages the calibrated probabilities from DenseNet-121 and EfficientNet-B0.
 
