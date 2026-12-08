@@ -152,8 +152,7 @@ def show_result(uploaded, result):
                 else "Overlay unavailable"
             ),
             caption=(
-                'Relative activation <span class="amber">40%</span><span class="red">70%</span> '
-                "<span>Not lesion boundaries</span>"
+                'Relative activation <span class="amber">40%</span><span class="red">70%</span>'
                 if contours
                 else "Original X-ray"
             ),
@@ -207,9 +206,6 @@ def main():
             result = request_prediction(uploaded)
         if result is not None:
             show_result(uploaded, result)
-    st.html(
-        '<div class="notice">For educational use only. Do not use for clinical diagnosis.</div>'
-    )
 
 
 if __name__ == "__main__":

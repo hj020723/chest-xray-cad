@@ -137,8 +137,7 @@ h1.page-title { font-size: 23px; font-weight: 600; letter-spacing: -.4px; paddin
 [data-testid="stMainBlockContainer"]:has(.stButton) .stFileUploader { display: none; }
 [data-testid="stSpinner"] { min-height: 48vh; justify-content: center; align-items: center; }
 [data-testid="stAlert"] { background: #ffebeb; border-radius: 12px; }
-.notice, .scan-caption { color: var(--subtle); font-size: 13px; margin-top: 12px; }
-.scan-caption { display: flex; flex-wrap: wrap; gap: 3px 12px; align-items: center; }
+.scan-caption { color: var(--subtle); font-size: 13px; margin-top: 12px; display: flex; flex-wrap: wrap; gap: 3px 12px; align-items: center; }
 .scan-caption .amber { color: #ffbd50; }
 .scan-caption .red { color: #ff747c; }
 .scan-caption .amber::before, .scan-caption .red::before {
@@ -153,7 +152,7 @@ h1.page-title { font-size: 23px; font-weight: 600; letter-spacing: -.4px; paddin
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(18px, 2.7vw, 44px);
-  --height: max(510px, calc(95dvh - 294px));
+  --height: max(510px, calc(95dvh - 262px));
 }
 .scan { position: relative; }
 .viewport {
@@ -265,5 +264,5 @@ meter::-moz-meter-bar { background: #8787ff; }
   .toolbar, .zoom, .actions, .views, .stButton, .report section:has(.views) { display: none; }
   .review { display: block; --height: 28vh; }
   .score-row, .report h2 { padding: 3px 10px; }
-  .report section, .report h2, .score-row, .report li, .notice, h1.page-title, .scan-caption { color: black; background: white; }
+  .report section, .report h2, .score-row, .report li, h1.page-title, .scan-caption { color: black; background: white; }
 }
